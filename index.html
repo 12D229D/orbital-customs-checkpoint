@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orbital Customs Checkpoint — Control Aduanero Orbital</title>
+  
+  <!-- Tipografías Google Fonts recomendadas por AGENTS.md y DESIGN.md -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+
+  <!-- Barra de Estado y Telemetría Superior -->
+  <header class="checkpoint-topbar">
+    <div class="topbar-branding">
+      <span class="station-badge">FSO ESTACIÓN 73</span>
+      <h1 class="station-title">Orbital Customs Checkpoint</h1>
+    </div>
+
+    <div class="topbar-metrics">
+      <div class="metric-pill">
+        <span class="metric-label">FECHA:</span>
+        <span id="topbar-date" class="metric-val">2348-10-22</span>
+      </div>
+      <div class="metric-pill">
+        <span class="metric-label">TURNO:</span>
+        <span id="topbar-day" class="metric-val">DÍA 1/5</span>
+      </div>
+      <div class="metric-pill">
+        <span class="metric-label">CUOTA:</span>
+        <span id="topbar-quota" class="metric-val">0/4</span>
+      </div>
+      <div class="metric-pill">
+        <span class="metric-label">CRÉDITOS:</span>
+        <span id="topbar-credits" class="metric-val">50 Cr</span>
+      </div>
+
+      <!-- Medidores de Reputación con Facciones -->
+      <div class="reputation-strip">
+        <div class="rep-faction" title="Federación Solar Orbital">
+          <span>🏛️ FSO</span>
+          <div class="rep-bar-bg"><div id="rep-bar-fso" class="rep-bar-fill" style="width: 50%;"></div></div>
+        </div>
+        <div class="rep-faction" title="Nova Libertas (Rebeldes)">
+          <span>⚡ REB</span>
+          <div class="rep-bar-bg"><div id="rep-bar-rebels" class="rep-bar-fill" style="width: 50%;"></div></div>
+        </div>
+        <div class="rep-faction" title="Sindicato de Helios">
+          <span>💎 SIN</span>
+          <div class="rep-bar-bg"><div id="rep-bar-syndicate" class="rep-bar-fill" style="width: 50%;"></div></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Espacio de Trabajo Principal: Cabina y Terminal -->
+  <main class="booth-workspace">
+    
+    <!-- Lado Izquierdo: Ventanilla de Inspección y Escritorio Diegético -->
+    <section class="booth-deck" aria-label="Cabina de Inspección Aduanera">
+      
+      <!-- Ventanilla / Escotilla del Viajero con Avatar Procedural y Diálogo -->
+      <div id="traveler-viewport" class="hatch-viewport-area">
+        <!-- Renderizado dinámico vía JavaScript -->
+      </div>
+
+      <!-- Escritorio donde se colocan los documentos físicos arrastrables -->
+      <div class="documents-desk-area" aria-label="Escritorio de Documentos">
+        <div id="documents-desk" class="desk-surface">
+          <!-- Documentos interactivos renderizados por documentGen.js -->
+        </div>
+      </div>
+
+      <!-- Barra Inferior de Sellos de Decisión y Sobornos -->
+      <footer class="booth-controls-deck">
+        <div class="stamps-rack">
+          <button id="btn-stamp-approve" class="btn-stamp stamp-btn-approve">
+            <span>✅</span> APROBAR ENTRADA
+          </button>
+          <button id="btn-stamp-deny" class="btn-stamp stamp-btn-deny">
+            <span>⛔</span> DENEGAR PASO
+          </button>
+          <button id="btn-stamp-quarantine" class="btn-stamp stamp-btn-quarantine">
+            <span>☣️</span> ENVIAR A CUARENTENA
+          </button>
+        </div>
+
+        <div id="bribe-box-container" class="bribe-box">
+          <!-- Chips de soborno del Sindicato si aplica -->
+        </div>
+      </footer>
+    </section>
+
+    <!-- Lado Derecho: Terminal Diegética de la Estación y Herramientas Táctiles -->
+    <aside class="station-terminal" aria-label="Terminal de la Estación">
+      <!-- Selector de Pestañas de Herramientas -->
+      <nav class="terminal-tabs">
+        <button class="term-tab active" data-tab="manual">📋 MANUAL</button>
+        <button class="term-tab" data-tab="xray">📦 RAYOS X</button>
+        <button class="term-tab" data-tab="uv">💡 LUZ UV</button>
+        <button class="term-tab" data-tab="log">📜 AUDITORÍA</button>
+      </nav>
+
+      <!-- Paneles de Contenido -->
+      <div class="terminal-content">
+        
+        <!-- Pestaña 1: Directivas y Manual de Reglas -->
+        <div id="tab-panel-manual" class="tab-content-panel">
+          <!-- Renderizado de directivas diarias -->
+        </div>
+
+        <!-- Pestaña 2: Escáner de Rayos X de Equipaje -->
+        <div id="tab-panel-xray" class="tab-content-panel hidden">
+          <div id="tool-xray-view"></div>
+        </div>
+
+        <!-- Pestaña 3: Lámpara UV y Cotejo de Criptofirmas -->
+        <div id="tab-panel-uv" class="tab-content-panel hidden">
+          <div id="tool-uv-view"></div>
+        </div>
+
+        <!-- Pestaña 4: Registro de Auditoría y Decisiones -->
+        <div id="tab-panel-log" class="tab-content-panel hidden">
+          <h3 style="font-family: var(--font-display); color: var(--crt-cyan); font-size: 13px; margin-bottom: 8px;">REGISTRO DE OPERACIONES ADUANERAS</h3>
+          <div id="audit-log-list" class="audit-log-container"></div>
+        </div>
+
+      </div>
+
+      <!-- Consola Diegética Inferior de Avisos y Teletipo -->
+      <div class="terminal-footer-console">
+        <div class="console-title-bar">
+          <span>TELETIPO DE SEGURIDAD ORBITAL</span>
+          <button id="btn-open-rules-modal" style="background: none; border: none; color: var(--crt-amber); font-family: var(--font-display); cursor: pointer; font-size: 10px;">[AMPLIAR DIRECTIVAS]</button>
+        </div>
+        <div id="station-console-output" class="console-output"></div>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- Modal de Resumen de Fin de Día -->
+  <div id="day-summary-modal" class="modal-backdrop hidden">
+    <div class="modal-dialog">
+      <span class="modal-badge">FIN DE JORNADA LABORAL</span>
+      <h2 id="summary-day-title">INFORME DEL DÍA 1</h2>
+      
+      <div class="modal-stats-grid">
+        <div class="stat-box">
+          <span class="stat-desc">Créditos Finales</span>
+          <span id="summary-credits" class="stat-num">50 Cr</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-desc">Inspecciones Correctas</span>
+          <span id="summary-correct" class="stat-num">4</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-desc">Citaciones Disciplinarias</span>
+          <span id="summary-violations" class="stat-num">0</span>
+        </div>
+      </div>
+
+      <div style="background: hsl(222, 28%, 12%); padding: 10px; border-radius: 4px; font-family: var(--font-display); font-size: 11px;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+          <span>Precisión Global:</span> <strong id="summary-accuracy">100%</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+          <span>Reputación FSO:</span> <span id="summary-rep-fso">50%</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+          <span>Reputación Rebeldes:</span> <span id="summary-rep-rebels">50%</span>
+        </div>
+        <div style="display: flex; justify-content: space-between;">
+          <span>Reputación Sindicato:</span> <span id="summary-rep-syn">50%</span>
+        </div>
+      </div>
+
+      <button id="btn-next-day" class="btn-primary">COMENZAR SIGUIENTE DÍA LABORAL</button>
+    </div>
+  </div>
+
+  <!-- Modal de Fin de Juego (5 Finales Posibles) -->
+  <div id="ending-modal" class="modal-backdrop hidden">
+    <div class="modal-dialog">
+      <span id="ending-badge" class="modal-badge">FINAL ALCANZADO</span>
+      <h2 id="ending-title">TÍTULO DEL FINAL</h2>
+      <p id="ending-desc" style="line-height: 1.5; color: var(--text-muted); font-size: 13px;"></p>
+
+      <div class="modal-stats-grid">
+        <div class="stat-box">
+          <span class="stat-desc">Créditos Acumulados</span>
+          <span id="ending-final-credits" class="stat-num">0 Cr</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-desc">Efectividad Aduanera</span>
+          <span id="ending-final-accuracy" class="stat-num">0%</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-desc">Viajeros Procesados</span>
+          <span id="ending-final-processed" class="stat-num">0</span>
+        </div>
+      </div>
+
+      <button id="btn-restart-game" class="btn-primary">INICIAR NUEVA SESIÓN DE INSPECCIÓN</button>
+    </div>
+  </div>
+
+  <!-- Modal Flotante de Consulta Rápida de Directivas -->
+  <div id="manual-modal" class="modal-backdrop hidden">
+    <div class="modal-dialog">
+      <h2>DIRECTIVAS DIARIAS DE ADUANAS</h2>
+      <div id="manual-modal-body"></div>
+      <button id="btn-close-manual-modal" class="btn-primary">CERRAR MANUAL</button>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

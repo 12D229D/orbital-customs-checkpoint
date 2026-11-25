@@ -1,0 +1,23 @@
+[
+  {
+    "id": "federation",
+    "name": "Federación Solar Orbital (FSO)",
+    "description": "El gobierno autoritario y burocrático que financia la estación y exige obediencia absoluta.",
+    "icon": "🏛️",
+    "baseReputation": 50
+  },
+  {
+    "id": "rebels",
+    "name": "Frente Insurgente Nova Libertas",
+    "description": "Refugiados y rebeldes que huyen de la peste y de la opresión militar federal.",
+    "icon": "⚡",
+    "baseReputation": 50
+  },
+  {
+    "id": "syndicate",
+    "name": "Sindicato Comercial de Helios",
+    "description": "Contrabandistas, mercaderes del mercado negro y magnates corporativos sin escrúpulos.",
+    "icon": "💎",
+    "baseReputation": 50
+  }
+]

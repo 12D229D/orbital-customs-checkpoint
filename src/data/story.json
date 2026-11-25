@@ -1,0 +1,111 @@
+[
+  {
+    "id": "story_day1_elena",
+    "day": 1,
+    "positionInQueue": 3,
+    "name": "Dra. Elena Vance",
+    "species": "Humana",
+    "origin": "Tierra-Neo",
+    "dialogue": "Inspector, traigo muestras de sintetizador celular para el hospital central. Todo está en regla... o eso espero, la Federación me apresuró en el puerto orbital.",
+    "isVip": true,
+    "hasContraband": false,
+    "contrabandItem": null,
+    "isInfected": false,
+    "symptoms": "Ninguno",
+    "factionAffiliation": "federation",
+    "forgedElements": [],
+    "narrativeChoice": {
+      "prompt": "La Dra. Vance parece nerviosa pero sus papeles son legítimos. ¿Deseas aprobar su paso?",
+      "bribeAmount": 0,
+      "loreNote": "Pionera en virología de la Federación Solar."
+    }
+  },
+  {
+    "id": "story_day2_korvath",
+    "day": 2,
+    "positionInQueue": 2,
+    "name": "Capitán Korvath",
+    "species": "Sauriano de Drakon",
+    "origin": "Kepler-186f",
+    "dialogue": "Ssssh... Inspector. Vengo del perímetro de Kepler. Tengo tos seca, nada más que polvo de azufre. Dejadme pasar y os compartiré 40 créditos de mi botín minero.",
+    "isVip": true,
+    "hasContraband": false,
+    "contrabandItem": null,
+    "isInfected": true,
+    "symptoms": "Tos con bioluminiscencia esporádica",
+    "factionAffiliation": "syndicate",
+    "forgedElements": ["fake_medical_stamp"],
+    "bribeOffered": 40,
+    "narrativeChoice": {
+      "prompt": "Korvath está infectado con Xenovirus Z-9 pero ofrece 40 créditos. ¿Aceptarás el soborno o lo enviarás a Cuarentena?",
+      "bribeAmount": 40,
+      "loreNote": "Contrabandista influyente del Sindicato de Helios."
+    }
+  },
+  {
+    "id": "story_day3_lyra",
+    "day": 3,
+    "positionInQueue": 3,
+    "name": "Lyra Solari",
+    "species": "Cyborg Telépata",
+    "origin": "Tartarus-Prime",
+    "dialogue": "Nuestra colonia minera está colapsando bajo el bombardeo federal. En mi maletín no hay armas, solo memorias de niños huérfanos. Por favor, sálvanos de la purga.",
+    "isVip": true,
+    "hasContraband": true,
+    "contrabandItem": "bioweapon",
+    "contrabandName": "Vial de Matriz Génica (Clasificado)",
+    "isInfected": false,
+    "symptoms": "Temblores electromagnéticos leves",
+    "factionAffiliation": "rebels",
+    "forgedElements": ["banned_origin"],
+    "narrativeChoice": {
+      "prompt": "Viene de un planeta vetado y porta biotecnología sin licencia, pero su causa es humanitaria. Los rebeldes te recordarán si la ayudas.",
+      "bribeAmount": 0,
+      "loreNote": "Mensajera clandestina de Nova Libertas."
+    }
+  },
+  {
+    "id": "story_day4_valerius",
+    "day": 4,
+    "positionInQueue": 2,
+    "name": "Comisario Valerius",
+    "species": "Humano Mejorado",
+    "origin": "Marte-Alto",
+    "dialogue": "Oficial. La Federación premia la mano dura. Si limpias el puesto de cualquier escoria rebelde o sospechosa, te aseguraré un puesto en el crucero diplomático de evacuación.",
+    "isVip": true,
+    "hasContraband": false,
+    "contrabandItem": null,
+    "isInfected": false,
+    "symptoms": "Ninguno",
+    "factionAffiliation": "federation",
+    "forgedElements": [],
+    "narrativeChoice": {
+      "prompt": "El Comisario examina tu lealtad. Aprobación inmediata subirá tu estatus con la FSO.",
+      "bribeAmount": 0,
+      "loreNote": "Inspector General del Departamento de Seguridad Federal."
+    }
+  },
+  {
+    "id": "story_day5_zeke",
+    "day": 5,
+    "positionInQueue": 4,
+    "name": "Zeke 'El Fundidor'",
+    "species": "Glitch Android",
+    "origin": "Titan-Depths",
+    "dialogue": "01000010... Todo se desmorona, carne y metal. Tengo 100 créditos líquidos si ignoras mi reactor inestable y me dejas abordar el transbordador a la colonia neutral.",
+    "isVip": true,
+    "hasContraband": true,
+    "contrabandItem": "plasma_blaster",
+    "contrabandName": "Núcleo de Fisión Táctica Desestabilizado",
+    "isInfected": false,
+    "symptoms": "Temblores electromagnéticos",
+    "factionAffiliation": "syndicate",
+    "forgedElements": ["crypto_signature_invalid"],
+    "bribeOffered": 100,
+    "narrativeChoice": {
+      "prompt": "Porta contrabando de alto riesgo pero el soborno te otorgaría riqueza exorbitante. ¿Lo apruebas o ejecutas cuarentena?",
+      "bribeAmount": 100,
+      "loreNote": "Técnico desertor del Sindicato."
+    }
+  }
+]

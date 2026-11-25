@@ -1,0 +1,78 @@
+{
+  "quarantineSymptoms": [
+    "Tos con bioluminiscencia esporádica",
+    "Pústulas verde-xenón en cuello",
+    "Fiebre plasmática > 41°C",
+    "Temblores electromagnéticos"
+  ],
+  "allowedSeals": ["SIG-SOLARIS", "FSO-VERIFIED", "KRONOS-VALID"],
+  "bannedContraband": [
+    "bioweapon",
+    "plasma_blaster",
+    "xenomorph_egg",
+    "hyper_stimulant",
+    "unlicensed_cyberware"
+  ],
+  "dailyDirectives": {
+    "1": {
+      "title": "Día 1: Protocolos Básicos de Inmigración",
+      "summary": "Bienvenido al Checkpoint Orbital 73. Exige Pasaporte Interestelar válido y coteja nombre, especie y fecha de caducidad.",
+      "requiredDocuments": ["passport"],
+      "bannedPlanets": [],
+      "quarantineRequired": false,
+      "quarantineForPlanets": [],
+      "requireCargoPermit": false,
+      "requireMedicalCert": false,
+      "quota": 4,
+      "targetDate": "2348-10-22"
+    },
+    "2": {
+      "title": "Día 2: Alerta Sanitaria en Kepler-186f",
+      "summary": "Se detectaron brotes de Xenovirus Z-9. Todo viajero con síntomas visibles o procedente de Kepler-186f debe ser puesto en CUARENTENA inmediata. Los demás requieren Certificado Médico con sello FSO-VERIFIED.",
+      "requiredDocuments": ["passport", "medical_cert"],
+      "bannedPlanets": [],
+      "quarantineRequired": true,
+      "quarantineForPlanets": ["Kepler-186f"],
+      "requireCargoPermit": false,
+      "requireMedicalCert": true,
+      "quota": 5,
+      "targetDate": "2348-10-23"
+    },
+    "3": {
+      "title": "Día 3: Bloqueo Militar y Contrabando",
+      "summary": "Embargo comercial estricto sobre Tartarus-Prime y Xylos-IV. Todo transporte de cargamento requiere Permiso de Carga sellado. Usa el Escáner de Rayos X para decomisar armas y xenomateria ilegal.",
+      "requiredDocuments": ["passport", "medical_cert", "cargo_permit"],
+      "bannedPlanets": ["Tartarus-Prime", "Xylos-IV"],
+      "quarantineRequired": true,
+      "quarantineForPlanets": ["Kepler-186f", "Tartarus-Prime"],
+      "requireCargoPermit": true,
+      "requireMedicalCert": true,
+      "quota": 5,
+      "targetDate": "2348-10-24"
+    },
+    "4": {
+      "title": "Día 4: Guerra Fría e Infiltración Rebelde",
+      "summary": "La insurgencia Nova Libertas intenta colar células secretas. Verifica firmas cuánticas con la lámpara UV. Criptofirmas adulteradas o inconsistentes son causa de arresto/denegación.",
+      "requiredDocuments": ["passport", "medical_cert", "cargo_permit"],
+      "bannedPlanets": ["Tartarus-Prime", "Xylos-IV", "Aethelgard"],
+      "quarantineRequired": true,
+      "quarantineForPlanets": ["Kepler-186f", "Tartarus-Prime", "Nova-Gorgon"],
+      "requireCargoPermit": true,
+      "requireMedicalCert": true,
+      "quota": 6,
+      "targetDate": "2348-10-25"
+    },
+    "5": {
+      "title": "Día 5: Día del Juicio y Evacuación Orbital",
+      "summary": "El patógeno ha llegado a la órbita baja. La Federación ordena máxima severidad. El Sindicato ofrece sobornos descomunales y los Rebeldes suplican asilo. Cada decisión sellará el destino del cuadrante.",
+      "requiredDocuments": ["passport", "medical_cert", "cargo_permit"],
+      "bannedPlanets": ["Tartarus-Prime", "Xylos-IV", "Aethelgard", "Kepler-186f"],
+      "quarantineRequired": true,
+      "quarantineForPlanets": ["Kepler-186f", "Tartarus-Prime", "Nova-Gorgon", "Titan-Depths"],
+      "requireCargoPermit": true,
+      "requireMedicalCert": true,
+      "quota": 6,
+      "targetDate": "2348-10-26"
+    }
+  }
+}
